@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NovaCare Health: Healthcare that feels personal</title>
+<meta name="description" content="NovaCare Health: premium, human-centered healthcare. Primary care, cardiology, virtual visits and longevity medicine designed around you." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        teal: {50:'#eef8f9',100:'#d4eef0',200:'#a9dde1',300:'#71c6cc',400:'#36b7bd',500:'#039fa8',600:'#018a9c',700:'#007896',800:'#06596b',900:'#063e4d',950:'#04303c'},
+        gold: {50:'#fdf7e8',100:'#fbecc4',200:'#f8d744',300:'#f6c63f',400:'#f2b126',500:'#eeb226',600:'#d98a1e',700:'#b56a16',800:'#8f5316'},
+        ink:'#1c2e34', cream:'#fbf8f1', paper:'#fbfcfc'
+      },
+      fontFamily: {
+        serif:['Newsreader','Georgia','serif'],
+        sans:['Hanken Grotesk','ui-sans-serif','system-ui','sans-serif']
+      },
+      maxWidth:{ shell:'1240px' },
+      boxShadow:{
+        soft:'0 1px 2px rgba(6,62,77,.04), 0 12px 32px -12px rgba(6,62,77,.18)',
+        lift:'0 2px 4px rgba(6,62,77,.05), 0 28px 60px -22px rgba(6,62,77,.35)',
+        glass:'0 8px 40px -8px rgba(4,48,60,.45)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',sans-serif;color:#1c2e34;background:#fbfcfc;-webkit-font-smoothing:antialiased}
+  .font-serif{font-family:'Newsreader',serif}
+  .display{font-family:'Newsreader',serif;letter-spacing:-.015em;line-height:1.02}
+  .em-italic{font-style:italic;font-weight:400}
+  .eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+  ::selection{background:#f6c63f;color:#04303c}
+  /* gold ink underline */
+  .ink-underline{position:relative;display:inline-block}
+  .ink-underline svg{position:absolute;left:-2%;bottom:-.28em;width:104%;height:.4em;overflow:visible}
+  /* glass */
+  .glass{background:rgba(255,255,255,.10);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.22)}
+  .glass-card{background:rgba(255,255,255,.92);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.6)}
+  /* nav */
+  #nav{transition:background .4s ease, box-shadow .4s ease, border-color .4s ease, padding .4s ease}
+  #nav.scrolled{background:rgba(251,252,252,.86);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 1px 0 rgba(6,62,77,.06),0 18px 40px -30px rgba(6,62,77,.5)}
+  .nav-link{position:relative;transition:color .25s}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#eeb226;transition:width .3s ease;border-radius:2px}
+  .nav-link:hover::after{width:100%}
+  /* buttons */
+  .btn-gold{background:linear-gradient(180deg,#f6c63f,#eeb226);color:#063e4d;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 26px -12px rgba(214,138,30,.85);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 20px 34px -12px rgba(214,138,30,.95)}
+  .btn-teal{background:linear-gradient(180deg,#018a9c,#007896);color:#fff;transition:transform .25s,box-shadow .25s;box-shadow:0 14px 26px -14px rgba(0,120,150,.9)}
+  .btn-teal:hover{transform:translateY(-2px)}
+  .btn-ghost{transition:background .25s,border-color .25s,transform .25s}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  /* service card */
+  .svc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background .35s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(6,62,77,.05),0 34px 60px -28px rgba(6,62,77,.4);border-color:#a9dde1}
+  .svc .arr{transition:transform .35s,color .3s}
+  .svc:hover .arr{transform:translateX(6px);color:#d98a1e}
+  .svc .ico{transition:transform .4s ease, background .4s}
+  .svc:hover .ico{transform:scale(1.06) rotate(-3deg)}
+  /* value rows */
+  .vrow{transition:padding-left .35s ease, color .3s}
+  .vrow:hover{padding-left:14px}
+  .vrow:hover .vnum{color:#d98a1e}
+  .vrow .vbar{transition:width .4s ease}
+  .vrow:hover .vbar{width:34px}
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}.reveal[data-d="5"]{transition-delay:.4s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* pulse dot */
+  .dot{position:relative}
+  .dot::before{content:'';position:absolute;inset:-5px;border-radius:999px;background:rgba(54,183,189,.5);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+  .floaty{animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .floaty2{animation:floaty 8s ease-in-out infinite .6s}
+  /* marquee */
+  .track{display:flex;gap:4rem;width:max-content;animation:scrollx 32s linear infinite}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  /* hero video tint */
+  .hero-grad{background:
+    linear-gradient(98deg, rgba(4,40,50,.94) 0%, rgba(4,44,55,.78) 38%, rgba(5,52,64,.30) 72%, rgba(5,52,64,.12) 100%),
+    linear-gradient(0deg, rgba(4,32,40,.65) 0%, rgba(4,32,40,0) 40%)}
+  /* image slot styling */
+  image-slot{--isl-bg:linear-gradient(150deg,#eef8f9,#d4eef0);display:block;border-radius:22px}
+  .scrollcue span{animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ============ NAV ============ -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+  <div class="max-w-shell mx-auto px-5 sm:px-8 flex items-center justify-between h-[76px]">
+    <a href="#top" class="flex items-center gap-2 shrink-0" aria-label="NovaCare Health home">
+      <img data-logo-white src="assets/logo-white.png" alt="NovaCare Health" class="h-7 sm:h-8 w-auto block" />
+      <img data-logo-color src="assets/logo.png" alt="NovaCare Health" class="h-7 sm:h-8 w-auto hidden" />
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-[.95rem] font-medium" data-navtext>
+      <a href="#top" class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="tel:18006682273" data-phone class="text-sm font-semibold flex items-center gap-2 px-2 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 5.5C2.5 4 3.7 3 5 3h1.6c.6 0 1.1.4 1.3 1l.9 3a1.4 1.4 0 0 1-.4 1.5l-1 1a13 13 0 0 0 5.6 5.6l1-1c.4-.4 1-.5 1.5-.4l3 .9c.6.2 1 .7 1 1.3V19c0 1.3-1 2.5-2.5 2.5A16.5 16.5 0 0 1 2.5 5.5Z" stroke-linejoin="round"/></svg>
+        1-800-NOVACARE
+      </a>
+      <a href="#cta" class="btn-gold font-semibold text-[.92rem] px-5 py-2.5 rounded-full whitespace-nowrap">Book a consultation</a>
+    </div>
+    <button id="burger" data-navtext class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]" aria-label="Open menu">
+      <span class="block w-6 h-[2px] bg-current rounded transition-transform"></span>
+      <span class="block w-6 h-[2px] bg-current rounded transition-opacity"></span>
+      <span class="block w-6 h-[2px] bg-current rounded transition-transform"></span>
+    </button>
+  </div>
+  <!-- mobile sheet -->
+  <div id="sheet" class="md:hidden hidden bg-paper/95 backdrop-blur-xl border-t border-teal-100">
+    <div class="px-6 py-5 flex flex-col gap-1 text-ink">
+      <a href="#top" class="py-3 border-b border-teal-50 font-medium">Home</a>
+      <a href="#services" class="py-3 border-b border-teal-50 font-medium">Services</a>
+      <a href="#about" class="py-3 border-b border-teal-50 font-medium">About</a>
+      <a href="#contact" class="py-3 border-b border-teal-50 font-medium">Contact</a>
+      <a href="#cta" class="btn-gold text-center font-semibold px-5 py-3 rounded-full mt-3">Book a consultation</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative min-h-[100svh] flex items-end overflow-hidden bg-teal-950">
+  <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="">
+    <source src="assets/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="absolute inset-0 hero-grad"></div>
+  <!-- soft gold glow -->
+  <div class="absolute -top-32 right-[-10%] w-[520px] h-[520px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(246,198,63,.22),transparent 62%)"></div>
+
+  <div class="relative w-full max-w-shell mx-auto px-5 sm:px-8 pb-16 sm:pb-20 pt-32">
+    <div class="grid lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-7 xl:col-span-7">
+        <div class="reveal in inline-flex items-center gap-2.5 glass rounded-full pl-2.5 pr-4 py-1.5 text-white/90 text-[.82rem] font-medium mb-7">
+          <span class="dot w-2 h-2 rounded-full bg-teal-300 block"></span>
+          Now accepting new patients · Spring 2026
+        </div>
+        <h1 class="display text-white text-[2.6rem] sm:text-6xl xl:text-[4.4rem] font-light max-w-[16ch]">
+          Healthcare that feels
+          <span class="ink-underline text-gold-200 em-italic font-normal">personal<svg viewBox="0 0 200 12" fill="none" preserveAspectRatio="none"><path d="M2 8.5C40 4 90 3 122 5.5 154 8 178 7 198 4" stroke="#f6c63f" stroke-width="3.4" stroke-linecap="round"/></svg></span>,
+          engineered around you.
+        </h1>
+        <p class="mt-7 text-white/80 text-lg sm:text-xl max-w-[46ch] leading-relaxed font-light">
+          From everyday primary care to advanced cardiology and longevity medicine, you get one connected team, your data in one place, and same-day access whenever you need it.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#cta" class="btn-gold font-semibold px-7 py-3.5 rounded-full text-[1rem] flex items-center gap-2">
+            Book a consultation
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#services" class="btn-ghost glass text-white font-semibold px-7 py-3.5 rounded-full text-[1rem] flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            Explore our care
+          </a>
+        </div>
+        <!-- trust row -->
+        <div class="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div class="flex items-center">
+            <div class="flex -space-x-3">
+              <span class="w-10 h-10 rounded-full ring-2 ring-white/70 bg-gradient-to-br from-teal-400 to-teal-700 text-white text-xs font-bold flex items-center justify-center">AM</span>
+              <span class="w-10 h-10 rounded-full ring-2 ring-white/70 bg-gradient-to-br from-gold-300 to-gold-600 text-teal-950 text-xs font-bold flex items-center justify-center">JL</span>
+              <span class="w-10 h-10 rounded-full ring-2 ring-white/70 bg-gradient-to-br from-teal-500 to-teal-900 text-white text-xs font-bold flex items-center justify-center">RP</span>
+              <span class="w-10 h-10 rounded-full ring-2 ring-white/70 bg-gradient-to-br from-teal-300 to-teal-600 text-white text-xs font-bold flex items-center justify-center">+</span>
+            </div>
+          </div>
+          <div class="text-white/85">
+            <div class="flex items-center gap-1 text-gold-200" aria-label="4.9 out of 5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+            </div>
+            <p class="text-sm mt-0.5"><span class="font-semibold text-white">4.9/5</span> from 12,400+ patient reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating appointment card -->
+      <div class="lg:col-span-5 xl:col-span-5 hidden lg:flex justify-end">
+        <div class="floaty glass-card rounded-3xl shadow-glass p-5 w-[330px]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9h18M8 2.5v4M16 2.5v4" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <p class="text-[.7rem] eyebrow text-teal-600">Next available</p>
+                <p class="text-sm font-bold text-ink -mt-0.5">Today · 3:40 PM</p>
+              </div>
+            </div>
+            <span class="dot w-2.5 h-2.5 rounded-full bg-teal-400 block"></span>
+          </div>
+          <div class="mt-4 grid grid-cols-4 gap-1.5 text-center">
+            <div class="rounded-lg py-2 text-[.7rem] font-semibold text-slate-400 bg-teal-50/60">Mon</div>
+            <div class="rounded-lg py-2 text-[.7rem] font-semibold text-slate-400 bg-teal-50/60">Tue</div>
+            <div class="rounded-lg py-2 text-[.7rem] font-semibold text-white bg-teal-700">Wed</div>
+            <div class="rounded-lg py-2 text-[.7rem] font-semibold text-slate-400 bg-teal-50/60">Thu</div>
+          </div>
+          <div class="mt-2 grid grid-cols-3 gap-1.5">
+            <button class="rounded-lg py-2 text-xs font-semibold text-teal-700 border border-teal-100 hover:bg-teal-50 transition">9:00</button>
+            <button class="rounded-lg py-2 text-xs font-semibold text-white bg-gradient-to-b from-gold-300 to-gold-500">3:40</button>
+            <button class="rounded-lg py-2 text-xs font-semibold text-teal-700 border border-teal-100 hover:bg-teal-50 transition">5:15</button>
+          </div>
+          <a href="#cta" class="btn-teal mt-4 w-full rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2">Reserve this slot</a>
+          <p class="text-center text-[.72rem] text-slate-400 mt-2.5">No referral needed · Most insurance accepted</p>
+        </div>
+      </div>
+    </div>
+    <div class="scrollcue mt-12 hidden sm:flex items-center gap-3 text-white/55 text-xs font-medium tracking-wide">
+      <span class="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center pt-1.5"><span class="w-1 h-1.5 rounded-full bg-white/70 block"></span></span>
+      Scroll to explore
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCREDITATION STRIP ============ -->
+<section class="bg-teal-950 border-t border-white/5 py-5 overflow-hidden">
+  <div class="max-w-shell mx-auto px-5 sm:px-8 flex items-center gap-6">
+    <span class="eyebrow text-teal-300/70 shrink-0 hidden sm:block">Trusted &amp; accredited</span>
+    <div class="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div class="track text-white/45 text-sm font-semibold tracking-wide items-center">
+        <span class="flex items-center gap-3 whitespace-nowrap">JCI Accredited</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">HIPAA Compliant</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">ISO 9001 : 2015</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">NCQA Recognized</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">SOC 2 Type II</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">Magnet® Designated</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">JCI Accredited</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">HIPAA Compliant</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">ISO 9001 : 2015</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">NCQA Recognized</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">SOC 2 Type II</span>
+        <span class="flex items-center gap-3 whitespace-nowrap">Magnet® Designated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS / TRUST ============ -->
+<section class="bg-paper py-20 sm:py-28">
+  <div class="max-w-shell mx-auto px-5 sm:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-teal-100/60 rounded-3xl overflow-hidden border border-teal-100/60 shadow-soft">
+      <div class="bg-paper p-8 lg:p-10 reveal" data-d="1">
+        <p class="display text-5xl lg:text-6xl text-teal-800 font-light"><span class="count" data-to="62" data-suffix="K+">0</span></p>
+        <p class="mt-3 text-ink font-semibold">Patients served</p>
+        <p class="text-sm text-slate-500 mt-1">Across 14 clinics &amp; virtual care</p>
+      </div>
+      <div class="bg-paper p-8 lg:p-10 reveal" data-d="2">
+        <p class="display text-5xl lg:text-6xl text-teal-800 font-light"><span class="count" data-to="480" data-suffix="+">0</span></p>
+        <p class="mt-3 text-ink font-semibold">Healthcare professionals</p>
+        <p class="text-sm text-slate-500 mt-1">Physicians, nurses &amp; specialists</p>
+      </div>
+      <div class="bg-paper p-8 lg:p-10 reveal" data-d="3">
+        <p class="display text-5xl lg:text-6xl text-teal-800 font-light"><span class="count" data-to="18" data-suffix="">0</span></p>
+        <p class="mt-3 text-ink font-semibold">Years of care</p>
+        <p class="text-sm text-slate-500 mt-1">Serving families since 2008</p>
+      </div>
+      <div class="bg-paper p-8 lg:p-10 reveal" data-d="4">
+        <p class="display text-5xl lg:text-6xl text-teal-800 font-light"><span class="count" data-to="98" data-suffix="%">0</span></p>
+        <p class="mt-3 text-ink font-semibold">Satisfaction rate</p>
+        <p class="text-sm text-slate-500 mt-1">Would recommend NovaCare</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="bg-cream py-20 sm:py-28">
+  <div class="max-w-shell mx-auto px-5 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-14 reveal">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-gold-600 mb-4">What we do</p>
+        <h2 class="display text-4xl sm:text-5xl text-ink font-light">Comprehensive care, <span class="em-italic text-teal-700">beautifully</span> coordinated.</h2>
+        <p class="mt-5 text-slate-600 text-lg max-w-xl">Every service connects to a single record and a dedicated care team, so nothing about your health gets lost between visits.</p>
+      </div>
+      <a href="#cta" class="group flex items-center gap-2 text-teal-700 font-semibold hover:text-gold-600 transition">View all specialties
+        <svg class="group-hover:translate-x-1 transition" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- card -->
+      <article class="svc reveal bg-white rounded-3xl border border-teal-100/70 p-7 flex flex-col" data-d="1">
+        <span class="ico w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 12.5h4l1.5-4 3 8 2-5 1.5 2h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="font-serif text-2xl text-ink">Primary &amp; Family Care</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed flex-1">Your medical home base: annual physicals, chronic care, and a doctor who actually knows your story.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-teal-700 font-semibold">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="svc reveal bg-white rounded-3xl border border-teal-100/70 p-7 flex flex-col" data-d="2">
+        <span class="ico w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.4A3.6 3.6 0 0 1 12 7.7 3.6 3.6 0 0 1 19 10.6c0 5-7 9.4-7 9.4Z" stroke-linejoin="round"/><path d="M8 12h2l1-2 1.5 3 1-1.5h2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="font-serif text-2xl text-ink">Cardiology</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed flex-1">Advanced heart imaging, rhythm monitoring and prevention programs led by board-certified cardiologists.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-teal-700 font-semibold">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <!-- featured gold card -->
+      <article class="svc reveal rounded-3xl p-7 flex flex-col text-white relative overflow-hidden" data-d="3" style="background:linear-gradient(155deg,#018a9c,#063e4d)">
+        <span class="absolute -right-10 -top-10 w-40 h-40 rounded-full" style="background:radial-gradient(circle,rgba(246,198,63,.35),transparent 65%)"></span>
+        <span class="ico w-14 h-14 rounded-2xl bg-white/12 text-gold-200 flex items-center justify-center mb-6 relative">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="11" height="18" rx="2.5"/><path d="M8 7h3M8 10.5h3" stroke-linecap="round"/><path d="M16.5 9.5a3 3 0 0 1 3 3v2.2a2 2 0 1 1-2 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="flex items-center gap-2 mb-1 relative">
+          <h3 class="font-serif text-2xl">Telehealth &amp; Virtual Care</h3>
+        </div>
+        <span class="inline-flex w-max items-center gap-1.5 text-[.7rem] font-bold tracking-wide uppercase bg-gold-300 text-teal-950 px-2.5 py-1 rounded-full mb-3 relative">Most popular</span>
+        <p class="text-white/80 leading-relaxed flex-1 relative">See a clinician in minutes from anywhere. Secure video visits, e-prescriptions and 24/7 nurse line.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-gold-200 font-semibold relative">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="svc reveal bg-white rounded-3xl border border-teal-100/70 p-7 flex flex-col" data-d="1">
+        <span class="ico w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3v5.2a4 4 0 0 1-.6 2.1l-3.1 5A2.5 2.5 0 0 0 7.4 21h9.2a2.5 2.5 0 0 0 2.1-3.7l-3.1-5a4 4 0 0 1-.6-2.1V3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3h8M7 14.5h10" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="font-serif text-2xl text-ink">Diagnostics &amp; Labs</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed flex-1">On-site imaging and rapid lab work with results delivered to your phone, most within the same day.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-teal-700 font-semibold">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="svc reveal bg-white rounded-3xl border border-teal-100/70 p-7 flex flex-col" data-d="2">
+        <span class="ico w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21a8 8 0 0 1-2-15.7V5a2 2 0 1 1 4 0v.3A8 8 0 0 1 12 21Z" stroke-linejoin="round"/><path d="M9.5 12.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 3.5-2.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="font-serif text-2xl text-ink">Mental Wellness</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed flex-1">Therapy, psychiatry and coaching, all integrated with your physical care so the whole picture stays connected.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-teal-700 font-semibold">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="svc reveal bg-white rounded-3xl border border-teal-100/70 p-7 flex flex-col" data-d="3">
+        <span class="ico w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-6">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="font-serif text-2xl text-ink">Preventive &amp; Longevity</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed flex-1">Deep biomarker panels and personalized plans that catch risks early and help you stay healthier for longer.</p>
+        <span class="arr mt-6 inline-flex items-center gap-2 text-teal-700 font-semibold">Learn more <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / VALUES ============ -->
+<section id="about" class="bg-paper py-20 sm:py-28">
+  <div class="max-w-shell mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+    <!-- image column -->
+    <div class="relative reveal">
+      <image-slot id="about-photo" class="block w-full" style="height:560px" shape="rounded" radius="26" src="assets/team-care.png" placeholder="Drop a photo of your care team"></image-slot>
+      <!-- floating credential card -->
+      <div class="floaty2 absolute -bottom-7 -right-2 sm:right-6 glass-card rounded-2xl shadow-lift p-5 w-[250px]">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-teal-950">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.2 1.5 2.6-.3 1 2.4 2.2 1.4-.6 2.6.6 2.6-2.2 1.4-1 2.4-2.6-.3L12 21l-2.2-1.5-2.6.3-1-2.4-2.2-1.4.6-2.6L4 9.4l2.2-1.4 1-2.4 2.6.3z" stroke-linejoin="round"/><path d="M9.2 12l1.9 1.9 3.7-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="font-bold text-ink leading-tight">Top 1% Outcomes</p>
+            <p class="text-xs text-slate-500">Ranked by U.S. Care Index, 2025</p>
+          </div>
+        </div>
+      </div>
+      <span class="absolute -z-10 -top-6 -left-6 w-32 h-32 rounded-3xl bg-teal-100/70"></span>
+    </div>
+
+    <!-- text column -->
+    <div class="reveal" data-d="1">
+      <p class="eyebrow text-gold-600 mb-4">Our philosophy</p>
+      <h2 class="display text-4xl sm:text-5xl text-ink font-light max-w-[18ch]">We treat people, <span class="em-italic text-teal-700">not</span> charts.</h2>
+      <p class="mt-6 text-slate-600 text-lg leading-relaxed max-w-xl">NovaCare was founded on a simple belief: world-class medicine should feel warm, unhurried and genuinely yours. We combine the precision of modern science with the attentiveness of an old-fashioned family doctor.</p>
+
+      <div class="mt-10 divide-y divide-teal-100">
+        <div class="vrow flex items-baseline gap-5 py-5">
+          <span class="vnum font-serif text-xl text-teal-400 w-10 shrink-0">01</span>
+          <div class="flex-1">
+            <h3 class="font-serif text-xl text-ink">Patient-first, always</h3>
+            <p class="text-slate-600 mt-1">Longer appointments and a team that listens before it prescribes.</p>
+          </div>
+          <span class="vbar w-5 h-0.5 bg-gold-500 rounded mt-3 shrink-0"></span>
+        </div>
+        <div class="vrow flex items-baseline gap-5 py-5">
+          <span class="vnum font-serif text-xl text-teal-400 w-10 shrink-0">02</span>
+          <div class="flex-1">
+            <h3 class="font-serif text-xl text-ink">Relentless innovation</h3>
+            <p class="text-slate-600 mt-1">AI-assisted diagnostics and one record that follows you everywhere.</p>
+          </div>
+          <span class="vbar w-5 h-0.5 bg-gold-500 rounded mt-3 shrink-0"></span>
+        </div>
+        <div class="vrow flex items-baseline gap-5 py-5">
+          <span class="vnum font-serif text-xl text-teal-400 w-10 shrink-0">03</span>
+          <div class="flex-1">
+            <h3 class="font-serif text-xl text-ink">Trust you can verify</h3>
+            <p class="text-slate-600 mt-1">Transparent pricing, clear outcomes and your data under your control.</p>
+          </div>
+          <span class="vbar w-5 h-0.5 bg-gold-500 rounded mt-3 shrink-0"></span>
+        </div>
+        <div class="vrow flex items-baseline gap-5 py-5">
+          <span class="vnum font-serif text-xl text-teal-400 w-10 shrink-0">04</span>
+          <div class="flex-1">
+            <h3 class="font-serif text-xl text-ink">Care within reach</h3>
+            <p class="text-slate-600 mt-1">Same-day visits, virtual access and locations close to home.</p>
+          </div>
+          <span class="vbar w-5 h-0.5 bg-gold-500 rounded mt-3 shrink-0"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US (outcomes) ============ -->
+<section class="relative overflow-hidden py-20 sm:py-28" style="background:linear-gradient(160deg,#063e4d 0%,#04303c 60%,#053742 100%)">
+  <span class="absolute top-10 -left-20 w-96 h-96 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(3,159,168,.28),transparent 65%)"></span>
+  <span class="absolute -bottom-24 right-[-6%] w-[480px] h-[480px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(246,198,63,.16),transparent 65%)"></span>
+  <div class="relative max-w-shell mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <p class="eyebrow text-gold-300 mb-4">Why NovaCare</p>
+      <h2 class="display text-4xl sm:text-5xl text-white font-light max-w-[16ch]">Care measured by <span class="em-italic text-gold-200">outcomes</span>, not visits.</h2>
+      <p class="mt-6 text-white/75 text-lg leading-relaxed max-w-lg">We don't just see you faster. We get you better. Here's what that looks like in practice.</p>
+
+      <div class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+        <div>
+          <p class="display text-4xl text-gold-200 font-light"><span class="count" data-to="32" data-suffix="%">0</span></p>
+          <p class="text-white font-semibold mt-1">Faster diagnosis</p>
+          <p class="text-white/60 text-sm mt-1">vs. traditional referral pathways</p>
+        </div>
+        <div>
+          <p class="display text-4xl text-gold-200 font-light"><span class="count" data-to="24" data-suffix="/7">0</span></p>
+          <p class="text-white font-semibold mt-1">Care team access</p>
+          <p class="text-white/60 text-sm mt-1">Message a real clinician anytime</p>
+        </div>
+        <div>
+          <p class="display text-4xl text-gold-200 font-light"><span class="count" data-to="92" data-suffix="%">0</span></p>
+          <p class="text-white font-semibold mt-1">Same-day requests met</p>
+          <p class="text-white/60 text-sm mt-1">Urgent needs seen the same day</p>
+        </div>
+        <div>
+          <p class="display text-4xl text-gold-200 font-light">1:1</p>
+          <p class="text-white font-semibold mt-1">Dedicated coordinator</p>
+          <p class="text-white/60 text-sm mt-1">One person who knows your case</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- comparison card -->
+    <div class="reveal" data-d="1">
+      <div class="glass-card rounded-3xl p-2 shadow-glass">
+        <div class="rounded-[20px] bg-white overflow-hidden">
+          <div class="grid grid-cols-2 text-center">
+            <div class="py-5 px-4 border-b border-teal-100">
+              <p class="text-sm font-semibold text-slate-400">Traditional clinic</p>
+            </div>
+            <div class="py-5 px-4 border-b border-teal-100 bg-teal-50/70 relative">
+              <p class="text-sm font-bold text-teal-800">NovaCare Health</p>
+            </div>
+          </div>
+          <!-- rows -->
+          <div class="divide-y divide-teal-50 text-sm">
+            <div class="grid grid-cols-2">
+              <div class="py-4 px-5 text-slate-500 flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-300"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Weeks for a referral</div>
+              <div class="py-4 px-5 bg-teal-50/40 text-teal-900 font-medium flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-teal-600"><path d="M5 12l4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg>Same-day specialists</div>
+            </div>
+            <div class="grid grid-cols-2">
+              <div class="py-4 px-5 text-slate-500 flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-300"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Records scattered</div>
+              <div class="py-4 px-5 bg-teal-50/40 text-teal-900 font-medium flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-teal-600"><path d="M5 12l4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg>One unified record</div>
+            </div>
+            <div class="grid grid-cols-2">
+              <div class="py-4 px-5 text-slate-500 flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-300"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>15-minute rushed visits</div>
+              <div class="py-4 px-5 bg-teal-50/40 text-teal-900 font-medium flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-teal-600"><path d="M5 12l4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg>Unhurried, real time</div>
+            </div>
+            <div class="grid grid-cols-2">
+              <div class="py-4 px-5 text-slate-500 flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-300"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>Surprise billing</div>
+              <div class="py-4 px-5 bg-teal-50/40 text-teal-900 font-medium flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-teal-600"><path d="M5 12l4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg>Transparent pricing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="bg-cream py-20 sm:py-28">
+  <div class="max-w-shell mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <p class="eyebrow text-gold-600 mb-4">Patient stories</p>
+      <h2 class="display text-4xl sm:text-5xl text-ink font-light">Trusted by the people <span class="em-italic text-teal-700">who matter most</span>.</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5">
+      <!-- featured -->
+      <figure class="lg:row-span-2 reveal rounded-3xl p-8 text-white flex flex-col justify-between relative overflow-hidden" style="background:linear-gradient(160deg,#018a9c,#063e4d)">
+        <span class="absolute -right-12 -bottom-12 w-52 h-52 rounded-full" style="background:radial-gradient(circle,rgba(246,198,63,.22),transparent 65%)"></span>
+        <div class="relative">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" class="text-gold-300/80 mb-5"><path d="M10 7H6a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h2v3H6v-1.5H4.5V19A1.5 1.5 0 0 0 6 20.5h2A1.5 1.5 0 0 0 9.5 19v-4A1.5 1.5 0 0 0 8 13.5H6V10a.5.5 0 0 1 .5-.5H10zM20 7h-4a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h2v3h-2v-1.5h-1.5V19a1.5 1.5 0 0 0 1.5 1.5h2A1.5 1.5 0 0 0 19.5 19v-4a1.5 1.5 0 0 0-1.5-1.5h-2V10a.5.5 0 0 1 .5-.5h3.5z"/></svg>
+          <blockquote class="font-serif text-2xl leading-snug">"After years of being passed between specialists, NovaCare finally connected the dots. My cardiologist, my GP and my therapist actually talk to each other. I've never felt so genuinely cared for."</blockquote>
+        </div>
+        <figcaption class="relative mt-8 flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-teal-950 font-bold flex items-center justify-center">DR</span>
+          <div>
+            <p class="font-semibold">Diana Reyes</p>
+            <p class="text-white/70 text-sm">Patient since 2021 · Cardiology</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal bg-white rounded-3xl p-7 border border-teal-100/70 shadow-soft flex flex-col" data-d="1">
+        <div class="flex gap-0.5 text-gold-400 mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+        </div>
+        <blockquote class="text-slate-700 leading-relaxed flex-1">"Booked a virtual visit at 9pm, had my prescription before bed. The app is the calmest, clearest health experience I've ever used."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-teal-700 text-white font-bold flex items-center justify-center">MT</span>
+          <div>
+            <p class="font-semibold text-ink">Marcus Tran</p>
+            <p class="text-slate-500 text-sm">Telehealth patient</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal bg-white rounded-3xl p-7 border border-teal-100/70 shadow-soft flex flex-col" data-d="2">
+        <div class="flex gap-0.5 text-gold-400 mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 17.8 6 21.2l1.4-6.8L2.3 9.7l6.9-.7z"/></svg>
+        </div>
+        <blockquote class="text-slate-700 leading-relaxed flex-1">"Our whole family is here now. The kids' pediatrician, my husband's diabetes care, all in one place, all coordinated. It's a relief."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-300 to-teal-600 text-white font-bold flex items-center justify-center">PA</span>
+          <div>
+            <p class="font-semibold text-ink">Priya Anand</p>
+            <p class="text-slate-500 text-sm">Family care · 3 years</p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="cta" class="bg-paper py-16 sm:py-24">
+  <div class="max-w-shell mx-auto px-5 sm:px-8">
+    <div class="relative overflow-hidden rounded-[2rem] px-7 sm:px-16 py-16 sm:py-20" style="background:linear-gradient(135deg,#007896 0%,#063e4d 55%,#04303c 100%)">
+      <span class="absolute -top-16 -left-10 w-80 h-80 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(54,183,189,.4),transparent 62%)"></span>
+      <span class="absolute -bottom-24 right-0 w-[460px] h-[460px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(246,198,63,.22),transparent 62%)"></span>
+      <div class="relative grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="eyebrow text-gold-300 mb-4">Start today</p>
+          <h2 class="display text-4xl sm:text-5xl xl:text-[3.4rem] text-white font-light max-w-[15ch]">Your health deserves a <span class="em-italic text-gold-200">head start</span>.</h2>
+          <p class="mt-6 text-white/80 text-lg max-w-md">Book a complimentary 20-minute consultation. Meet your care team, tour the app, and see if NovaCare is right for you. No pressure, no referral.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#cta" class="btn-gold font-semibold px-7 py-3.5 rounded-full text-[1rem]">Book your free consultation</a>
+            <a href="tel:18006682273" class="btn-ghost glass text-white font-semibold px-7 py-3.5 rounded-full text-[1rem] flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 5.5C2.5 4 3.7 3 5 3h1.6c.6 0 1.1.4 1.3 1l.9 3a1.4 1.4 0 0 1-.4 1.5l-1 1a13 13 0 0 0 5.6 5.6l1-1c.4-.4 1-.5 1.5-.4l3 .9c.6.2 1 .7 1 1.3V19c0 1.3-1 2.5-2.5 2.5A16.5 16.5 0 0 1 2.5 5.5Z" stroke-linejoin="round"/></svg>
+              Call 1-800-NOVACARE
+            </a>
+          </div>
+        </div>
+        <!-- mini form card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-glass">
+          <p class="font-serif text-2xl text-ink">Request a callback</p>
+          <p class="text-slate-500 text-sm mt-1 mb-5">We'll reach out within one business hour.</p>
+          <form class="flex flex-col gap-3" onsubmit="return false">
+            <input type="text" placeholder="Full name" class="w-full rounded-xl border border-teal-100 bg-white/70 px-4 py-3 text-ink placeholder:text-slate-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition" />
+            <div class="grid grid-cols-2 gap-3">
+              <input type="email" placeholder="Email" class="w-full rounded-xl border border-teal-100 bg-white/70 px-4 py-3 text-ink placeholder:text-slate-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition" />
+              <input type="tel" placeholder="Phone" class="w-full rounded-xl border border-teal-100 bg-white/70 px-4 py-3 text-ink placeholder:text-slate-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition" />
+            </div>
+            <select class="w-full rounded-xl border border-teal-100 bg-white/70 px-4 py-3 text-slate-600 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition">
+              <option>What can we help with?</option>
+              <option>Primary &amp; family care</option>
+              <option>Cardiology</option>
+              <option>Telehealth visit</option>
+              <option>Preventive &amp; longevity</option>
+            </select>
+            <button class="btn-teal w-full rounded-xl py-3.5 font-semibold mt-1">Request my callback</button>
+            <p class="text-center text-xs text-slate-400">Protected by 256-bit encryption · HIPAA compliant</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-teal-950 text-white/70 pt-20 pb-10">
+  <div class="max-w-shell mx-auto px-5 sm:px-8">
+    <div class="grid md:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+      <div class="md:col-span-4">
+        <img src="assets/logo-white.png" alt="NovaCare Health" class="h-9 w-auto" />
+        <p class="mt-5 max-w-xs text-white/60 leading-relaxed">Premium, human-centered healthcare. Connected care that follows you everywhere you go.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" aria-label="Twitter" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 3H22l-7.2 8.2L23 21h-6.6l-5-6.3L5.6 21H2.5l7.7-8.8L2 3h6.8l4.5 5.9zm-1.2 16.2h1.8L7.5 4.7H5.6z"/></svg></a>
+          <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5v10H3.3v-10zM4.9 3.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM9 8.5h3v1.4h.05c.42-.8 1.45-1.65 3-1.65 3.2 0 3.8 2.1 3.8 4.9v5.35h-3.2v-4.75c0-1.13-.02-2.6-1.6-2.6-1.6 0-1.85 1.24-1.85 2.52v4.83H9z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-white font-semibold mb-4">Care</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#services" class="hover:text-gold-300 transition">Primary Care</a></li>
+          <li><a href="#services" class="hover:text-gold-300 transition">Cardiology</a></li>
+          <li><a href="#services" class="hover:text-gold-300 transition">Telehealth</a></li>
+          <li><a href="#services" class="hover:text-gold-300 transition">Diagnostics</a></li>
+          <li><a href="#services" class="hover:text-gold-300 transition">Longevity</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-white font-semibold mb-4">Company</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#about" class="hover:text-gold-300 transition">About us</a></li>
+          <li><a href="#" class="hover:text-gold-300 transition">Careers</a></li>
+          <li><a href="#" class="hover:text-gold-300 transition">Newsroom</a></li>
+          <li><a href="#" class="hover:text-gold-300 transition">Locations</a></li>
+          <li><a href="#" class="hover:text-gold-300 transition">Insurance</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <p class="text-white font-semibold mb-4">Get in touch</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="mt-0.5 text-teal-300 shrink-0"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg>200 Wellness Blvd, Suite 1200, Austin, TX 78701</li>
+          <li class="flex items-center gap-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="text-teal-300 shrink-0"><path d="M2.5 5.5C2.5 4 3.7 3 5 3h1.6c.6 0 1.1.4 1.3 1l.9 3a1.4 1.4 0 0 1-.4 1.5l-1 1a13 13 0 0 0 5.6 5.6l1-1c.4-.4 1-.5 1.5-.4l3 .9c.6.2 1 .7 1 1.3V19c0 1.3-1 2.5-2.5 2.5A16.5 16.5 0 0 1 2.5 5.5Z" stroke-linejoin="round"/></svg><a href="tel:18006682273" class="hover:text-gold-300 transition">1-800-NOVACARE (668-2273)</a></li>
+          <li class="flex items-center gap-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="text-teal-300 shrink-0"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 5.5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="mailto:hello@novacare.health" class="hover:text-gold-300 transition">hello@novacare.health</a></li>
+        </ul>
+        <div class="mt-5 flex items-center gap-2 text-xs text-teal-300/80">
+          <span class="dot w-2 h-2 rounded-full bg-teal-400 block"></span> 24/7 nurse line always open
+        </div>
+      </div>
+    </div>
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+      <p>© 2026 NovaCare Health. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white/80 transition">Privacy</a>
+        <a href="#" class="hover:text-white/80 transition">Terms</a>
+        <a href="#" class="hover:text-white/80 transition">HIPAA Notice</a>
+        <a href="#" class="hover:text-white/80 transition">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/image-slot.js"></script>
+<script>
+  // nav scroll state + logo swap
+  const nav = document.getElementById('nav');
+  const navTextEls = document.querySelectorAll('[data-navtext]');
+  const phone = document.querySelector('[data-phone]');
+  const logoWhite = document.querySelector('[data-logo-white]');
+  const logoColor = document.querySelector('[data-logo-color]');
+  function onScroll(){
+    const s = window.scrollY > 40;
+    nav.classList.toggle('scrolled', s);
+    navTextEls.forEach(el=>{ el.style.color = s ? '#1c2e34' : '#ffffff'; });
+    if(phone) phone.style.color = s ? '#007896' : 'rgba(255,255,255,.9)';
+    logoWhite.classList.toggle('hidden', s);
+    logoColor.classList.toggle('hidden', !s);
+  }
+  navTextEls.forEach(el=>el.style.color='#ffffff');
+  if(phone) phone.style.color='rgba(255,255,255,.9)';
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const sheet = document.getElementById('sheet');
+  burger.addEventListener('click', ()=>{
+    sheet.classList.toggle('hidden');
+    const open = !sheet.classList.contains('hidden');
+    burger.children[0].style.transform = open ? 'translateY(7px) rotate(45deg)' : '';
+    burger.children[1].style.opacity = open ? '0' : '';
+    burger.children[2].style.transform = open ? 'translateY(-7px) rotate(-45deg)' : '';
+  });
+  sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    sheet.classList.add('hidden');
+    burger.children[0].style.transform=''; burger.children[1].style.opacity=''; burger.children[2].style.transform='';
+  }));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // counters
+  function animateCount(el){
+    const to = parseFloat(el.dataset.to);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1600; const start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/dur, 1);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = Math.round(to*eased);
+      el.textContent = val + suffix;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target);} });
+  }, {threshold:.6});
+  document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
